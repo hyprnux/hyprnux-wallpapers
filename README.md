@@ -15,7 +15,8 @@ alone asks to remove the old shell, and stops if anything depends on it.
 
 The package is in `hyprnux-wallpapers/`, and the paths below are in that
 folder. `LICENSE-MIT`, at the top of this repository, covers its tools and
-tests.
+tests; `LICENSE-CC-BY-4.0`, beside it, is the license of the pictures made
+for Hyprnux, and `NOTICE` gives each set its author and terms.
 
 The JPEG pictures and the index are in `collections/hyprnux/`; with the five
 HEIF files (see [Where the HEIF files are](#where-the-heif-files-are)) they
