@@ -1,0 +1,163 @@
+{
+  "c2pa": "strip",
+  "events": [
+    {
+      "after": 7,
+      "anchor": "12-25",
+      "before": 21,
+      "id": "christmas",
+      "name": {
+        "en": "Christmas",
+        "fr": "Noël"
+      },
+      "priority": 10
+    },
+    {
+      "from": "01-01",
+      "id": "newyear",
+      "name": {
+        "en": "New Year",
+        "fr": "Nouvel An"
+      },
+      "priority": 20,
+      "to": "01-07"
+    }
+  ],
+  "frames": [
+    {
+      "file": "source/spring_1-matin.jpg",
+      "moment": "dawn",
+      "sha256": "0b1de61f5251c85e449a61c21e045f2cda2b506c6124be7cf47441f67cad487e",
+      "variant": "spring"
+    },
+    {
+      "file": "source/spring_2-journée.jpg",
+      "moment": "day",
+      "sha256": "fde50fdfc8ec37076332396a62ebe2bca5e26665f77a1b26b3ce25e2ef7fc188",
+      "variant": "spring"
+    },
+    {
+      "file": "source/spring_3-soir.jpg",
+      "moment": "dusk",
+      "sha256": "5eb86714718423689f2f8fac86cb4605d0d636cdba266a4f2e36233d498861ac",
+      "variant": "spring"
+    },
+    {
+      "file": "source/spring_4-nuit.jpg",
+      "moment": "night",
+      "sha256": "2ce7269bfcb0d496b2b6232d1d32df06c1989673d5921d9b6ecbcbac084bddde",
+      "variant": "spring"
+    },
+    {
+      "file": "source/summer_1-matin.jpg",
+      "moment": "dawn",
+      "sha256": "733f72ab6921533b1a00eb11d12d8d72f625e04fefb7ca0b75a640b859a09442",
+      "variant": "summer"
+    },
+    {
+      "file": "source/summer-2-journée.jpg",
+      "moment": "day",
+      "sha256": "197be55df45a5dc818310ab754d812be3a02a482d63eb6e66e575595ee2ade2c",
+      "variant": "summer"
+    },
+    {
+      "file": "source/summer_3-soir.jpg",
+      "moment": "dusk",
+      "sha256": "dba344805fb65cfc00460a2da814e41e9f67be9e3996a41ed1f98f88502a17a9",
+      "variant": "summer"
+    },
+    {
+      "file": "source/summer_4-nuit.jpg",
+      "moment": "night",
+      "sha256": "1474fceb1e40f8d70782fd0408e4a06ed70537734eef79d884132a6120233aca",
+      "variant": "summer"
+    },
+    {
+      "file": "source/autumn_1-matin.jpg",
+      "moment": "dawn",
+      "sha256": "419dfce4d203ff1748e8e2a4976f4fa65270e8f611386e3317a5c23e6c696e85",
+      "variant": "autumn"
+    },
+    {
+      "file": "source/autumn_2-journée.jpg",
+      "moment": "day",
+      "sha256": "108f79e21f7bc5e76e9c991e5e4e5e29840dcaab7bfa952b4f9219aa08a6088c",
+      "variant": "autumn"
+    },
+    {
+      "file": "source/autumn_3-soir.jpg",
+      "moment": "dusk",
+      "sha256": "a60dde7b6d3f8cf0fcdf0f21515272aea644e01189f8094e990dd8fce8b93f8b",
+      "variant": "autumn"
+    },
+    {
+      "file": "source/autumn_4_nuit.jpg",
+      "moment": "night",
+      "sha256": "90d13e3e8e4059646ece2a00977bef72e725a58d86803a3d572b6476380a2ad6",
+      "variant": "autumn"
+    },
+    {
+      "file": "source/winter_1-matin.jpg",
+      "moment": "dawn",
+      "sha256": "bc8513593d4384a86ed8891c84a499d377cf8e9acf12397b279f96b663ac1b57",
+      "variant": "winter"
+    },
+    {
+      "file": "source/winter_2-journée.jpg",
+      "moment": "day",
+      "sha256": "c2aa9db3cf792ac3b684bba82dc3dcf759cc8b54340886f0854cbde131862428",
+      "variant": "winter"
+    },
+    {
+      "file": "source/winter_3-soir.jpg",
+      "moment": "dusk",
+      "sha256": "7eee56358a88100ff5e42fd370cc7b3b3747658e990171812c421991ef65ae85",
+      "variant": "winter"
+    },
+    {
+      "file": "source/winter_4-nuit.jpg",
+      "moment": "night",
+      "sha256": "c821be7fc27588ffe200b0f3ae7eb1b7129cc2075c29649afc4803f864045885",
+      "variant": "winter"
+    },
+    {
+      "file": "source/christmas_1-matin.jpg",
+      "moment": "dawn",
+      "sha256": "0e632cd1390d2e296df1c447f111554701a5bd8914603b378266a5b952dafc0b",
+      "variant": "christmas"
+    },
+    {
+      "file": "source/christmas_2-journee.jpg",
+      "moment": "day",
+      "sha256": "3c50e73465257531053e73aa534ac8b6e2337fb8d778138ff176a81ca77b06ea",
+      "variant": "christmas"
+    },
+    {
+      "file": "source/christmas_3-soir.jpg",
+      "moment": "dusk",
+      "sha256": "cb57182a2b331eaeb07984af9a7242851d7f71396a49a69a65827056f1aaf904",
+      "variant": "christmas"
+    },
+    {
+      "file": "source/christmas_4-nuit.jpg",
+      "moment": "night",
+      "sha256": "c1107b44a0d00f3db6aef729ff07c7ff690421e478f92ade1878daee9ff76691",
+      "variant": "christmas"
+    },
+    {
+      "file": "source/newyear_1-matin.jpg",
+      "moment": "dawn",
+      "sha256": "894adc07923e13d82a41de1e04edea7ded175a83ceebea8c9959ef3cb3bb8a21",
+      "variant": "newyear"
+    }
+  ],
+  "name": {
+    "en": "Temple Forest",
+    "fr": "Forêt du temple"
+  },
+  "primary": {
+    "moment": "day",
+    "variant": "summer"
+  },
+  "seasons": "default"
+}

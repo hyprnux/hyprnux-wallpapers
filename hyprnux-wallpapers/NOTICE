@@ -1,0 +1,35 @@
+The pictures of hyprnux-wallpapers and their terms
+
+The pictures made for Hyprnux are by Hyprnux, under CC BY 4.0: credit
+« Hyprnux » when you reuse them. The MIT license of the package covers its
+tools and tests, not the pictures.
+
+default.jpg, hyprnux-default-light.jpg, hyprnux-default-wallpaper.heic
+  Author: Hyprnux
+  Terms: Creative Commons Attribution 4.0 International (CC BY 4.0),
+  https://creativecommons.org/licenses/by/4.0/
+
+hyprnux-dusk-sunrise.jpg, hyprnux-dusk-sunrise-light.jpg, hyprnux-dusk-sunrise.heic
+  Author: Hyprnux
+  Terms: Creative Commons Attribution 4.0 International (CC BY 4.0),
+  https://creativecommons.org/licenses/by/4.0/
+
+hyprnux-futur-town.jpg, hyprnux-futur-town.heic
+  Author: Hyprnux
+  Terms: Creative Commons Attribution 4.0 International (CC BY 4.0),
+  https://creativecommons.org/licenses/by/4.0/
+
+hyprnux-temple-forest.jpg, hyprnux-temple-forest.heif
+  Author: Hyprnux
+  Terms: Creative Commons Attribution 4.0 International (CC BY 4.0),
+  https://creativecommons.org/licenses/by/4.0/
+
+The globe comes from another project; what is known of its terms is below.
+
+hyprnux-globe.heic, hyprnux-globe.jpg
+  Source: the example dynamic wallpapers of the wallpapper project,
+  https://github.com/mczachurski/wallpapper
+  Changes: the HEIF file is renamed and otherwise unchanged, byte for byte;
+  the JPEG is the first picture of the HEIF file, scaled down to 1920x1080.
+  Terms: the wallpapper project is published under the MIT license.
+  No other licence is known for these pictures.

@@ -1,0 +1,58 @@
+{
+  "name": { "en": "Hyprnux", "fr": "Hyprnux" },
+  "preview": "default.jpg",
+  "items": [
+    {
+      "file": "hyprnux-default-wallpaper.heic",
+      "author": "Hyprnux",
+      "license": "CC-BY-4.0",
+      "name": { "en": "Hyprnux", "fr": "Hyprnux" },
+      "dynamic": true,
+      "kind": "appearance",
+      "preview": "default.jpg",
+      "previewLight": "hyprnux-default-light.jpg"
+    },
+    {
+      "file": "hyprnux-dusk-sunrise.heic",
+      "author": "Hyprnux",
+      "license": "CC-BY-4.0",
+      "name": { "en": "Dusk and Sunrise", "fr": "Crépuscule et aurore" },
+      "dynamic": true,
+      "kind": "appearance",
+      "preview": "hyprnux-dusk-sunrise.jpg",
+      "previewLight": "hyprnux-dusk-sunrise-light.jpg"
+    },
+    {
+      "file": "hyprnux-globe.heic",
+      "author": "the wallpapper project",
+      "license": "LicenseRef-wallpapper-examples",
+      "name": { "en": "Earth", "fr": "Terre" },
+      "dynamic": true,
+      "kind": "solar",
+      "preview": "hyprnux-globe.jpg"
+    },
+    {
+      "file": "hyprnux-futur-town.heic",
+      "author": "Hyprnux",
+      "license": "CC-BY-4.0",
+      "name": { "en": "Future Town", "fr": "Ville du futur" },
+      "dynamic": true,
+      "kind": "time",
+      "preview": "hyprnux-futur-town.jpg"
+    },
+    {
+      "file": "hyprnux-temple-forest.heif",
+      "author": "Hyprnux",
+      "license": "CC-BY-4.0",
+      "name": { "en": "Temple Forest", "fr": "Forêt du temple" },
+      "dynamic": true,
+      "kind": "calendar",
+      "preview": "hyprnux-temple-forest.jpg"
+    }
+  ],
+  "hidden": [
+    "default.jpg", "hyprnux-default-light.jpg",
+    "hyprnux-dusk-sunrise.jpg", "hyprnux-dusk-sunrise-light.jpg",
+    "hyprnux-globe.jpg", "hyprnux-futur-town.jpg", "hyprnux-temple-forest.jpg"
+  ]
+}
