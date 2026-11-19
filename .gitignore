@@ -1,0 +1,4 @@
+# The HEIF files are release assets, never in git (README.md, Where the HEIF
+# files are): a checkout of the meta-repository keeps its copies here.
+/hyprnux-wallpapers/collections/hyprnux/*.heic
+/hyprnux-wallpapers/collections/hyprnux/*.heif

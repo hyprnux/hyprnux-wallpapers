@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Wallpaper collection index",
+  "description": "The collection.json of a wallpaper collection: the index that Settings and the shell read to list the pictures of one folder.",
+  "type": "object",
+  "properties": {
+    "name": {
+      "$ref": "#/$defs/name",
+      "description": "The collection's name in each language, with at least en."
+    },
+    "preview": {
+      "$ref": "#/$defs/plainName",
+      "description": "The collection's own thumbnail: the name of a picture in the same folder."
+    },
+    "items": {
+      "type": "array",
+      "description": "The wallpapers, in the order they are listed.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "file": {
+            "$ref": "#/$defs/plainName",
+            "description": "The name of the wallpaper's file in the same folder, a picture whose extension is png, jpg, jpeg, webp, bmp, heic or heif."
+          },
+          "name": {
+            "$ref": "#/$defs/name",
+            "description": "The wallpaper's name in each language, with at least en."
+          },
+          "dynamic": {
+            "type": "boolean",
+            "description": "Whether the picture changes by itself; when given it wins over the file extension."
+          },
+          "kind": {
+            "enum": ["appearance", "solar", "time", "calendar", "static"],
+            "description": "How the picture changes, read by Settings only: appearance (a dark and a light picture), solar (pictures for the sun's position), time (pictures for the time of day), calendar (pictures for the season, the date and the time of day) or static (one picture)."
+          },
+          "preview": {
+            "$ref": "#/$defs/plainName",
+            "description": "The thumbnail, or the dark thumbnail of an appearance wallpaper: the name of a picture in the same folder."
+          },
+          "previewLight": {
+            "$ref": "#/$defs/plainName",
+            "description": "The light thumbnail of an appearance wallpaper: the name of a picture in the same folder."
+          },
+          "author": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Who made the picture, for the credit; no reader reads it."
+          },
+          "license": {
+            "type": "string",
+            "minLength": 1,
+            "description": "The SPDX identifier of the picture's license; no reader reads it."
+          }
+        },
+        "required": ["file", "name", "dynamic", "kind", "preview", "author", "license"],
+        "additionalProperties": false
+      }
+    },
+    "hidden": {
+      "type": "array",
+      "description": "The files that are not listed as wallpapers, such as thumbnails; they stay usable as thumbnails.",
+      "items": { "$ref": "#/$defs/plainName" }
+    }
+  },
+  "required": ["name", "preview", "items", "hidden"],
+  "additionalProperties": false,
+  "$defs": {
+    "plainName": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?!\\.\\.?$)[^/\\u0000]+$",
+      "description": "A file name in the collection's own folder: not empty, not . or .., with no slash and no NUL."
+    },
+    "name": {
+      "type": "object",
+      "properties": {},
+      "required": ["en"],
+      "additionalProperties": { "type": "string", "minLength": 1 },
+      "description": "A text per language tag, such as { \"en\": \"Dawn\", \"fr\": \"Aube\" }."
+    }
+  }
+}
