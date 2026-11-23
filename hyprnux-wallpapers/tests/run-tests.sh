@@ -5,9 +5,8 @@
 # all read-only, and checks the
 # shipped pictures. The five HEIF files are not in the folder: PKGBUILD
 # sources each one, an asset of a GitHub release, with its sha256, and the
-# tests take it from the mirror (HYPRNUX_MIRROR, an absolute path, else
-# mirror/ of the meta-repository when this repository is its
-# components/hyprnux-wallpapers), at the path of its URL,
+# tests take it from the mirror (HYPRNUX_MIRROR, an absolute path; unset, they
+# are skipped, but in CI), at the path of its URL,
 # as the build commands do. Each source is such an asset, one per HEIF file,
 # and its sha256 in PKGBUILD is the one README.md lists; makepkg refuses a
 # file of another sha256. The pictures: two sets of three
@@ -143,11 +142,17 @@ if [[ "${1:-}" != --in-container ]]; then
             || { echo "no $f beside the package folder, in $REPO_DIR" >&2; exit 1; }
     done
     # The mirror: HYPRNUX_MIRROR, an absolute path as for the build commands
-    # (a relative one would depend on the folder this runs from), else mirror/
-    # of the meta-repository when this repository is its
-    # components/hyprnux-wallpapers.
-    if [[ -z ${HYPRNUX_MIRROR:-} ]]; then
-        MIRROR="$REPO_DIR/../../mirror"
+    # (a relative one would depend on the folder this runs from). Unset, the
+    # tests are skipped, saying how to fill one, but in CI, which fills it
+    # first: there a skip would pass for a success.
+    if [[ -z ${HYPRNUX_MIRROR:-} && -n ${CI:-} ]]; then
+        echo "HYPRNUX_MIRROR is not set: in CI the tests need the mirror" >&2
+        exit 1
+    elif [[ -z ${HYPRNUX_MIRROR:-} ]]; then
+        echo "== skipped: HYPRNUX_MIRROR names no mirror of the release assets =="
+        echo "   fetch them: hyprnux-wallpapers/tools/fetch-assets.sh <mirror, an absolute path>"
+        echo "   then run:   HYPRNUX_MIRROR=<mirror> hyprnux-wallpapers/tests/run-tests.sh"
+        exit 0
     elif [[ $HYPRNUX_MIRROR == /* ]]; then
         MIRROR=$HYPRNUX_MIRROR
     else
@@ -188,28 +193,32 @@ pass() { PASSED=$((PASSED + 1)); echo "  ok   - $*"; }
 fail() { FAILED=$((FAILED + 1)); echo "  FAIL - $*"; }
 say() { echo "       $*" >&2; }
 
-# tree <name>: a fresh copy of the repository at /work/<name>: the package
-# folder in <name>/hyprnux-wallpapers, with README.md and the licence beside
-# it, where PKGBUILD reads it, and the HEIF files, from the mirror, in
+# tree <name>: a fresh copy of the package folder at
+# /work/<name>/packages/hyprnux-wallpapers, where the build view of the
+# meta-repository puts it, with README.md and the licence two folders above
+# it, where PKGBUILD reads the licence, and the HEIF files, from the mirror, in
 # <name>/src, as makepkg's $srcdir holds them (none in the copy of the folder:
 # a checkout may keep them there, git does not); prints the package folder.
 # Copies, so a test breaks its own copy and never the mounted original.
 tree() {
     local root="/work/$1" n
-    mkdir -p "$root/src" || return 1
-    cp -a /src/pkg "$root/hyprnux-wallpapers" || return 1
+    mkdir -p "$root/packages" "$root/src" || return 1
+    cp -a /src/pkg "$root/packages/hyprnux-wallpapers" || return 1
     cp /src/README.md /src/LICENSE-MIT "$root/" || return 1
     for n in "${HEIFS[@]}"; do
-        rm -f "$root/hyprnux-wallpapers/$COLL/$n" || return 1
+        rm -f "$root/packages/hyprnux-wallpapers/$COLL/$n" || return 1
         [[ -n ${ASSET[$n]:-} ]] || { say "PKGBUILD sources no release asset $n"; return 1; }
         cp --reflink=auto "$MIRROR_DIR/${ASSET[$n]}" "$root/src/$n" \
             || { say "$n is not in the mirror at ${ASSET[$n]}"; return 1; }
     done
-    echo "$root/hyprnux-wallpapers"
+    echo "$root/packages/hyprnux-wallpapers"
 }
 
 # srcdir_of <dir>: the folder tree put the HEIF files in, for the copy <dir>.
-srcdir_of() { echo "${1%/hyprnux-wallpapers}/src"; }
+srcdir_of() { echo "${1%/packages/hyprnux-wallpapers}/src"; }
+
+# readme_of <dir>: the README.md tree put two folders above the copy <dir>.
+readme_of() { echo "${1%/packages/hyprnux-wallpapers}/README.md"; }
 
 # pic <dir> <name>: where the copy <dir> has the picture <name>: a HEIF file
 # in its srcdir_of, any other in COLL.
@@ -224,12 +233,12 @@ asset_of() {
     echo "${BASH_REMATCH[1]}/${BASH_REMATCH[2]}"
 }
 
-# readme_sha <dir> <name>: the sha256 README.md (beside <dir>, at the top of
-# the repository) lists on the row of <name>
+# readme_sha <dir> <name>: the sha256 README.md (readme_of <dir>) lists on the
+# row of <name>
 # (`| `name` | ... | `<64 hex>` |`); fails unless there is one row and one digest.
 readme_sha() {
     local rows digests
-    rows=$(grep -F -e "| \`$2\` |" "$1/../README.md") \
+    rows=$(grep -F -e "| \`$2\` |" "$(readme_of "$1")") \
         || { say "README.md has no row for $2"; return 1; }
     [[ $(wc -l <<<"$rows") == 1 ]] || { say "README.md has several rows for $2"; return 1; }
     digests=$(grep -oE '`[0-9a-f]{64}`' <<<"$rows" | tr -d '`')
@@ -388,7 +397,7 @@ check_conflicts() {
         || { say "conflicts is [$(tr '\n' ' ' <<<"$got")], want [${CONFLICTS[*]}]"; return 1; }
 }
 
-check_no_stale_claim() { ! grep -q 'wallpaper\.py' "$1/PKGBUILD" "$1/../README.md"; }
+check_no_stale_claim() { ! grep -q 'wallpaper\.py' "$1/PKGBUILD" "$(readme_of "$1")"; }
 
 # check_licence <dir>: PKGBUILD's license is PKG_LICENSES, and neither it,
 # README.md nor NOTICE gives the pictures made for Hyprnux the MIT license.
@@ -397,7 +406,7 @@ check_licence() {
     got=$( ( startdir=$1; source "$1/PKGBUILD" >/dev/null 2>&1; echo "${license[*]}" ) )
     [[ $got == "$PKG_LICENSES" ]] || { say "license is [$got], want [$PKG_LICENSES]"; rc=1; }
     if grep -qE 'Hyprnux \(MIT\)|same license as the package \(MIT\)|under its own license \(MIT\)' \
-        "$1/PKGBUILD" "$1/../README.md" "$1/NOTICE"; then
+        "$1/PKGBUILD" "$(readme_of "$1")" "$1/NOTICE"; then
         say "the pictures made for Hyprnux are said to be MIT"; rc=1
     fi
     return $rc
@@ -519,16 +528,17 @@ for c in check_sources check_digests check_install check_index check_jpeg check_
 done
 
 echo "== the checks refuse a broken copy =="
-M=$(tree m-readme) && sed -i "/^| \`default.jpg\` |/ s/\`3109/\`3108/" "$M/../README.md" \
-    && cmp -s "$M/../README.md" "$P/../README.md" && fail "mutation 1 changed nothing"
+M=$(tree m-readme) && sed -i "/^| \`default.jpg\` |/ s/\`3109/\`3108/" "$(readme_of "$M")" \
+    && cmp -s "$(readme_of "$M")" "$(readme_of "$P")" && fail "mutation 1 changed nothing"
 refused "README.md lists a sha256 with one digit changed" check_digests "$M"
 M=$(tree m-bytes) && printf x >>"$M/$COLL/hyprnux-default-light.jpg"
 refused "a picture with one byte more than README.md's sha256" check_digests "$M"
 M=$(tree m-heifbytes) && printf x >>"$(pic "$M" hyprnux-globe.heic)"
 refused "the globe's HEIF file from the mirror with one byte more than README.md's sha256" check_digests "$M"
 M=$(tree m-src-readme) \
-    && sed -i "/^| \`hyprnux-globe.heic\` |/ s/\`b561f6a4/\`b561f6a5/" "$M/../README.md" \
-    && ! cmp -s "$M/../README.md" "$P/../README.md" || fail "mutation m-src-readme did not apply"
+    && sed -i "/^| \`hyprnux-globe.heic\` |/ s/\`b561f6a4/\`b561f6a5/" "$(readme_of "$M")" \
+    && ! cmp -s "$(readme_of "$M")" "$(readme_of "$P")" \
+    || fail "mutation m-src-readme did not apply"
 refused_for "README.md's sha256 of the globe differs from PKGBUILD's" "hyprnux-globe.heic: PKGBUILD's sha256 b561f6a4" check_sources "$M"
 M=$(tree m-src-sum) && sed -i "s/^\(.*\)'b561f6a4/\1'b561f6a5/" "$M/PKGBUILD" && ! cmp -s "$M/PKGBUILD" "$P/PKGBUILD" || fail "mutation m-src-sum did not apply"
 refused_for "PKGBUILD's sha256 of the globe differs from README.md's" "hyprnux-globe.heic: PKGBUILD's sha256 b561f6a5" check_sources "$M"
@@ -626,13 +636,13 @@ M=$(tree m-lic-mit) && sed -i "s/^license=.*/license=('MIT' 'LicenseRef-wallpapp
 refused "PKGBUILD's license without CC-BY-4.0" check_licence "$M"
 M=$(tree m-lic-readme) \
     && printf '\nThese four sets are distributed under the same license as the package (MIT).\n' \
-        >>"$M/../README.md"
+        >>"$(readme_of "$M")"
 refused "README.md says the pictures made for Hyprnux are MIT" check_licence "$M"
 M=$(tree m-notice-gone) && rm "$M/NOTICE"
 refused "no NOTICE" check_notice "$M"
 M=$(tree m-notice-line) && sed -i '/NOTICE" "\$pkgdir/d' "$M/PKGBUILD"
 refused "PKGBUILD does not install NOTICE" check_install "$M"
-M=$(tree m-claim) && printf '\nDrawn by docs-site/captures/wallpaper.py.\n' >>"$M/../README.md"
+M=$(tree m-claim) && printf '\nDrawn by docs-site/captures/wallpaper.py.\n' >>"$(readme_of "$M")"
 refused "README.md says the project draws the picture with wallpaper.py" check_no_stale_claim "$M"
 M=$(tree m-idx-line) && sed -i '/collection.json" "\$pkgdir/d' "$M/PKGBUILD"
 refused "PKGBUILD does not install collection.json" check_install "$M"

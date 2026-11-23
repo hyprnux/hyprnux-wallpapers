@@ -247,8 +247,8 @@ them, and `tests/run-tests.sh` refuses a difference.
 
 Until the releases exist, the files come from a mirror: a folder that holds
 each one as `hyprnux-wallpapers/<tag>/<file>`. `tests/run-tests.sh` reads the
-mirror at `HYPRNUX_MIRROR` (an absolute path), else at `mirror/` of the
-meta-repository when this repository is its `components/hyprnux-wallpapers`.
+mirror at `HYPRNUX_MIRROR` (an absolute path); without it, the tests are
+skipped, saying so, except in CI, where that is an error.
 `tools/fetch-assets.sh <mirror>` fills a mirror from the releases, checking
 each sha256. A checkout of the meta-repository also keeps the files in
 `collections/hyprnux/` for the tools that read them there
@@ -299,16 +299,8 @@ must never ship under the same version.
 
 ## How is it built?
 
-From an export of a commit, never in a checkout: the PKGBUILD refuses to
-build under a folder that holds a `.git`, so no uncommitted change ships.
-From the top of this repository, with `out` an empty folder outside any
-checkout:
-
-```bash
-git archive HEAD | tar -x -C "$out"
-cd "$out/hyprnux-wallpapers"
-BUILDDIR="$out/build" makepkg
-```
-
-makepkg downloads the five HEIF files from the releases; it takes one already
-in `SRCDEST` instead, once its sha256 matches.
+The Hyprnux meta-repository, which pins this repository as
+`components/hyprnux-wallpapers`, builds it with
+`scripts/build-package.sh hyprnux-wallpapers` from an export of a commit,
+where the package folder is `packages/hyprnux-wallpapers/` and `LICENSE-MIT`
+lies two folders above it, where PKGBUILD reads it.
