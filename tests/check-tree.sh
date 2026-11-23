@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Refuses what git must not hold in this repository: a HEIF file (each one is
-# a release asset, see Where the HEIF files are in README.md), whatever its
+# a release asset, see Where the HEIF files are in docs/contributing.md), whatever its
 # name, and any file over 10 MiB. Reads the files of HEAD in the repository
 # this script is in; prints one line per refused file.
 #

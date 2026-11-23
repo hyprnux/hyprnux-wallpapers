@@ -1,6 +1,6 @@
-# Checks a proposed change (README.md, How is a contribution checked?): what
-# git holds, the HEIF files of the releases against their sha256, and the
-# package's tests. Read-only, with no key and no signature.
+# Checks a proposed change (docs/contributing.md, How is a contribution
+# checked?): what git holds, the HEIF files of the releases against their
+# sha256, and the package's tests. Read-only, with no key and no signature.
 name: contributions
 
 on:
@@ -17,10 +17,10 @@ jobs:
         with:
           persist-credentials: false
       - name: What git holds
-        run: hyprnux-wallpapers/tests/check-tree.sh
+        run: tests/check-tree.sh
       - name: The HEIF files, from the releases
-        run: hyprnux-wallpapers/tools/fetch-assets.sh "$RUNNER_TEMP/mirror"
+        run: tools/fetch-assets.sh "$RUNNER_TEMP/mirror"
       - name: The package's tests
         env:
           HYPRNUX_MIRROR: ${{ runner.temp }}/mirror
-        run: hyprnux-wallpapers/tests/run-tests.sh
+        run: tests/run-tests.sh

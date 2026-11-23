@@ -1,13 +1,12 @@
 # Maintainer: Hyprnux Team
 
-# Built from an export of one commit (git archive), never in a git checkout:
-# its working tree can hold uncommitted work that would ship in the package.
-# README.md says how, under How is it built?
+# Built from an export of one commit (scripts/build-package.sh, or
+# hyprnux-repo release), never in a git checkout: its working tree can hold
+# uncommitted work that would ship in the package.
 _d=${startdir:-}
 while [[ -n $_d && $_d != / ]]; do
     if [[ -e $_d/.git ]]; then
-        printf '==> ERROR: %s\n' \
-            "build from a commit, not in a git checkout: see How is it built? in README.md" >&2
+        printf '==> ERROR: %s\n' "build from a commit: scripts/build-package.sh ${startdir##*/}" >&2
         exit 1
     fi
     _d=${_d%/*}
@@ -17,7 +16,7 @@ unset _d
 # This folder's src/ holds the sources, and makepkg run here with the default
 # BUILDDIR takes it as $srcdir: -f builds into it, -c and -C delete it.
 if [[ -n ${startdir:-} && ${BUILDDIR:-} -ef $startdir ]]; then
-    printf '==> ERROR: %s\n' "set BUILDDIR outside this folder (How is it built? in README.md)" >&2
+    printf '==> ERROR: %s\n' "set BUILDDIR outside this folder (scripts/build-package.sh does)" >&2
     exit 1
 fi
 
@@ -40,14 +39,15 @@ fi
 # sources/hyprnux-temple-forest/. The shell's wallpaper helper reads its
 # schedule; outside the shell the temple stays on one picture. The shell
 # depends on this package, never the other way: the pictures need nothing
-# to install. README.md, beside this folder, lists the sha256 of every
-# picture and says how to check them. collection.json, the folder's index for the
+# to install. docs/pictures.md lists the sha256 of every picture and says how
+# to check them. collection.json, the folder's index for the
 # shell and Settings, lists the five HEIF files as the wallpapers and hides
 # the JPEGs. The five HEIF files are not in git: each is an asset of a
 # release of the hyprnux-wallpapers repository on GitHub, sourced below with
-# its sha256: these sums are the reference, README.md's table repeats them
-# and the tests refuse a difference. README.md says how a file gets there,
-# and where a build finds it before the release exists (the mirror).
+# its sha256: these sums are the reference, the table of docs/pictures.md
+# repeats them and the tests refuse a difference. docs/contributing.md says
+# how a file gets there, and where a build finds it before the release exists
+# (the mirror).
 
 pkgname=hyprnux-wallpapers
 pkgver=0.6.0
@@ -81,7 +81,7 @@ sha256sums=('43120c2c348ef1a57aa2c843f61957aed0c3c4e6f05f69a24def3d01d046a3fd'
             'cc2fb38898183d22fa74fe0bdce855590b30f29af07a70f1c86a1c2ef5e1a7df')
 
 package() {
-    install -Dm644 "$startdir/../LICENSE-MIT" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+    install -Dm644 "$startdir/LICENSE-MIT" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
     install -m644 "$startdir/NOTICE" "$pkgdir/usr/share/licenses/$pkgname/NOTICE"
     install -dm755 "$pkgdir/usr/share/backgrounds/hyprnux"
     install -m644 "$startdir/collections/hyprnux/default.jpg" "$pkgdir/usr/share/backgrounds/hyprnux/default.jpg"

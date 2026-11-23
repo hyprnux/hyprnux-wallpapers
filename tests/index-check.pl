@@ -5,7 +5,7 @@
 # file). Prints one line per problem and exits 1 if there is one. Perl only
 # (JSON::PP, in perl's core): it is in the test image.
 # The format itself is described once, by schema/collection.schema.json (and
-# README.md): this script reads that file, found from its own place, for the
+# docs/index-format.md): this script reads that file, found from its own place, for the
 # keys of the collection and of an item, the keys each one must have, the kinds
 # and the languages a name must have; it refuses a schema it cannot use, never
 # passes with it. It checks the rest of the schema's rules by hand.
